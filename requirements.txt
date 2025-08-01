@@ -1,0 +1,12 @@
+openai
+tiktoken
+python-dotenv
+azure-functions
+requests
+redis
+azure-storage-blob
+azure-monitor-opentelemetry-exporter==1.0.0b40
+mcp
+httpx
+unicorn
+fastAPI
