@@ -12,9 +12,11 @@ mcp = FastMCP(name="get_skills")
 async def get_skills(user_input: str, conversation_id: str) -> str:
     try:
         print(f"get FastMCP get_skills: {user_input}")
+        azure_func_url = os.getenv("AZURE_FUNC_URL")
+        
         async with httpx.AsyncClient() as client:
             response = await client.post(
-                "http://localhost:7071/api/rag-query",
+                azure_func_url,
                 json={"Question": user_input, "conversation_id": conversation_id}
             )
         response.raise_for_status()
